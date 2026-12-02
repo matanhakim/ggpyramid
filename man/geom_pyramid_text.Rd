@@ -53,7 +53,7 @@ bar. Labels follow the side set by \code{coord_pyramid(left = ...)}; a
 position given to the bars should be given to the labels as well.}
 
 \item{...}{Other arguments passed on to \code{\link[ggplot2:layer]{ggplot2::layer()}}, such as fixed
-aesthetics like \code{size = 3} or \code{colour = "grey30"}.}
+aesthetics like \code{size = 3} or \code{color = "gray30"}.}
 
 \item{denominator}{\code{NULL} (the default) shows counts. \code{"total"} shows each
 bar as a proportion of all rows in the panel, and \code{"side"} as a
@@ -150,7 +150,7 @@ p +
     denominator = "total",
     place = "inside",
     labels = scales::label_percent(accuracy = 1),
-    colour = "white"
+    color = "white"
   )
 }
 \seealso{

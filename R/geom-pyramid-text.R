@@ -21,7 +21,7 @@
 #'   them as they are. A formula such as `~ round(.x)` is converted with
 #'   [rlang::as_function()].
 #' @param ... Other arguments passed on to [ggplot2::layer()], such as fixed
-#'   aesthetics like `size = 3` or `colour = "grey30"`.
+#'   aesthetics like `size = 3` or `color = "gray30"`.
 #'
 #' @section Aesthetics:
 #' `label` defaults to the value the bars show, `after_stat(count)` or
@@ -60,7 +60,7 @@
 #'     denominator = "total",
 #'     place = "inside",
 #'     labels = scales::label_percent(accuracy = 1),
-#'     colour = "white"
+#'     color = "white"
 #'   )
 geom_pyramid_text <- function(
   mapping = NULL,
@@ -155,7 +155,7 @@ GeomPyramidText <- ggproto(
     }
     value <- if (flipped_aes) "x" else "y"
     left <- is_left_value(data[[value]])
-    # Away from the centre: +1 on the right, -1 on the left.
+    # Away from the center: +1 on the right, -1 on the left.
     outward <- ifelse(left, -1, 1)
     if (place == "inside") {
       outward <- -outward

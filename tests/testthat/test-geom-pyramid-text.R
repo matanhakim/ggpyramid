@@ -42,7 +42,7 @@ test_that("geom_pyramid_text() draws labels on a pyramid", {
     geom_pyramid() +
     geom_pyramid_text() +
     geom_pyramid_text(place = "inside", colour = "white") +
-    coord_pyramid(age_axis = "centre")
+    coord_pyramid(age_axis = "center")
 
   expect_doppelganger("labels outside and inside", p)
 })

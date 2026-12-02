@@ -6,7 +6,7 @@
 #' It aggregates the data in the same way as [geom_pyramid()], so it accepts
 #' individual records and aggregated data alike.
 #'
-#' Each side gets one line, and so does each subgroup that `fill`, `colour`,
+#' Each side gets one line, and so does each subgroup that `fill`, `color`,
 #' `linetype`, `linewidth` or `alpha` sets apart. The line starts at zero below
 #' the youngest age group, follows the value of each group across its whole
 #' band, and returns to zero above the oldest. It drops to zero across an age
@@ -19,12 +19,12 @@
 #'   per side follows the total. The outline follows the side set by
 #'   `coord_pyramid(left = ...)`.
 #' @param ... Other arguments passed on to [ggplot2::layer()], such as fixed
-#'   aesthetics like `colour = "black"` or `linewidth = 0.8`.
+#'   aesthetics like `color = "black"` or `linewidth = 0.8`.
 #'
 #' @section Aesthetics:
 #' The age and value axes are as in [geom_pyramid()], and the side of each line
-#' comes from `side`, `fill` or `colour`, as described in
-#' [position_pyramid()]. The line is styled by `colour`, `linewidth`,
+#' comes from `side`, `fill` or `color`, as described in
+#' [position_pyramid()]. The line is styled by `color`, `linewidth`,
 #' `linetype` and `alpha`.
 #'
 #' @returns A ggplot2 layer.
@@ -39,7 +39,7 @@
 #' ggplot(france, aes(x = population, y = age, fill = sex)) +
 #'   geom_pyramid(data = subset(france, year == 2024)) +
 #'   geom_pyramid_outline(data = subset(france, year == 2004)) +
-#'   coord_pyramid(age_axis = "centre")
+#'   coord_pyramid(age_axis = "center")
 geom_pyramid_outline <- function(
   mapping = NULL,
   data = NULL,
@@ -130,7 +130,7 @@ outline_steps <- function(data) {
   key$left <- is_left_value(data$y)
   lines <- lapply(split(data, vec_group_id(key)), function(line) {
     line <- line[order(line$x), , drop = FALSE]
-    # A zero with the sign of the side, so that a centre gap keeps it there.
+    # A zero with the sign of the side, so that a center gap keeps it there.
     base <- 0 * line$y[1]
     lo <- line$x - half
     hi <- line$x + half

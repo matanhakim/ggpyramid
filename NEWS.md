@@ -1,3 +1,7 @@
+# ggpyramid (development version)
+
+* Documentation, examples and messages use American English. `coord_pyramid(age_axis = "center")` is now the documented spelling, and `"centre"` is still accepted.
+
 # ggpyramid 0.1.0
 
 * Initial CRAN submission.

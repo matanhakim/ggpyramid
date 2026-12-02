@@ -1,12 +1,12 @@
 ---
 name: ggpyramid
-description: Draw population pyramids (age-sex pyramids, the back-to-back bar charts of a population by age group and sex) in R with ggpyramid, a ggplot2 extension on CRAN. Use this skill whenever someone wants a population pyramid, an age structure or age-sex chart, or a demographic pyramid in R or ggplot2; wants to compare the age structure of two years, two regions, or a sample against its population; mentions ggpyramid, geom_pyramid(), coord_pyramid(), position_pyramid() or europe_pop; or has code that fakes a pyramid by negating one sex, relabelling the axis with abs(), or calling coord_flip(), even when the package is not named.
+description: Draw population pyramids (age-sex pyramids, the back-to-back bar charts of a population by age group and sex) in R with ggpyramid, a ggplot2 extension on CRAN. Use this skill whenever someone wants a population pyramid, an age structure or age-sex chart, or a demographic pyramid in R or ggplot2; wants to compare the age structure of two years, two regions, or a sample against its population; mentions ggpyramid, geom_pyramid(), coord_pyramid(), position_pyramid() or europe_pop; or has code that fakes a pyramid by negating one sex, relabeling the axis with abs(), or calling coord_flip(), even when the package is not named.
 ---
 
 # Population pyramids with ggpyramid
 
 ggpyramid builds a population pyramid out of ordinary ggplot2 components, so the
-result is a normal ggplot object that can be faceted, themed, labelled and extended.
+result is a normal ggplot object that can be faceted, themed, labeled and extended.
 It needs R 4.1 or later and ggplot2 4.0.0 or later. Install it with
 `install.packages("ggpyramid")`. Documentation: <https://matanhakim.github.io/ggpyramid/>.
 
@@ -17,11 +17,11 @@ one does what.
 
 - **`position_pyramid()` owns correctness.** It is the default position of every
   ggpyramid layer. Inside the plot it makes the values of the left side negative and
-  stacks subgroups within each side, away from the centre. The data you pass in stays
+  stacks subgroups within each side, away from the center. The data you pass in stays
   positive, and any ggplot2 layer can join the pyramid with `position = "pyramid"`.
 - **`coord_pyramid()` owns presentation** for horizontal pyramids. It labels the value
   axis without the minus sign, makes the two halves share one symmetric range, places
-  the age axis (left, right, both sides, or in a gap at the centre), and chooses which
+  the age axis (left, right, both sides, or in a gap at the center), and chooses which
   side is drawn on the left for every layer at once.
 
 So never negate a column yourself, never write `labels = abs`, and never use
@@ -36,7 +36,7 @@ library(ggplot2)
 library(ggpyramid)
 
 ggplot(pop, aes(x = population, y = age, fill = sex)) +
-  geom_pyramid(width = 1, colour = "white") +
+  geom_pyramid(width = 1, color = "white") +
   scale_x_continuous(labels = scales::label_comma()) +
   coord_pyramid() +
   labs(x = NULL, y = NULL, fill = NULL) +
@@ -44,7 +44,7 @@ ggplot(pop, aes(x = population, y = age, fill = sex)) +
 ```
 
 Age goes on `y`, the value on `x`, and the side (usually sex) on `fill`. `width = 1`
-makes the bars touch, as in official pyramids, and `colour = "white"` separates them.
+makes the bars touch, as in official pyramids, and `color = "white"` separates them.
 `europe_pop`, shipped with the package, holds the population of France, Ireland,
 Italy and Poland in 2004 and 2024 by five-year age group and sex, and is handy for
 examples and quick tests.
@@ -108,14 +108,15 @@ to `x` and leave `denominator` unset.
 ## The axes
 
 ```r
-coord_pyramid(age_axis = "centre")           # labels in a gap between the halves
+coord_pyramid(age_axis = "center")           # labels in a gap between the halves
 coord_pyramid(age_axis = "both", gap = 0.08) # labels on both outer sides
 ```
 
-`age_axis` is `"left"` (default), `"right"`, `"both"`, `"centre"` or `"none"`. `gap`
+`age_axis` is `"left"` (default), `"right"`, `"both"`, `"center"` or `"none"`
+(the British `"centre"` is accepted too). `gap`
 is the width of the empty strip between the halves as a share of the panel (`0.12`
-by default for `"centre"`, `0` otherwise); widen it for long labels such as
-`"85 and over"`. Centre labels are styled by the `axis.text.y.left` theme element.
+by default for `"center"`, `0` otherwise); widen it for long labels such as
+`"85 and over"`. Center labels are styled by the `axis.text.y.left` theme element.
 
 The labels lose their sign, but the plot's values keep it. Anything you set by hand
 on the left side is therefore negative:
@@ -126,7 +127,7 @@ coord_pyramid(xlim = c(-3e6, 3e6))                       # zoom, both sides
 scale_x_continuous(breaks = scales::breaks_width(1e6))   # breaks on both sides
 ```
 
-Fixed breaks such as `breaks = c(0, 1e6, 2e6)` leave the left side unlabelled;
+Fixed breaks such as `breaks = c(0, 1e6, 2e6)` leave the left side unlabeled;
 include the negative values or use a breaks function. Each half gets roughly half
 the usual number of breaks, so small values (single-year shares of a fraction of a
 percent) can end up with a single tick per side; ask for more with
@@ -152,7 +153,7 @@ geom_pyramid(denominator = "side") +
 geom_pyramid_text(
   denominator = "side",
   labels = scales::label_percent(accuracy = 0.1),
-  place = "outside",   # or "inside", with colour = "white"
+  place = "outside",   # or "inside", with color = "white"
   size = 2.6
 ) +
 scale_x_continuous(labels = scales::label_percent(), expand = expansion(mult = 0.15))
@@ -172,7 +173,7 @@ italy <- subset(europe_pop, country == "Italy")
 ggplot(italy, aes(x = population, y = age, fill = sex)) +
   geom_pyramid(data = ~ subset(.x, year == 2024), width = 1, alpha = 0.8) +
   geom_pyramid_outline(data = ~ subset(.x, year == 2004), linewidth = 0.6) +
-  coord_pyramid(age_axis = "centre") +
+  coord_pyramid(age_axis = "center") +
   labs(fill = "2024", caption = "The outline shows 2004.") +
   theme_pyramid()
 ```
@@ -193,7 +194,7 @@ ggplot(pop, aes(x = population, y = age, fill = region, side = sex)) +
     "text", x = c(-Inf, Inf), y = Inf, label = c("Men", "Women"),
     hjust = c(-0.2, 1.2), vjust = 1.5, fontface = "bold"
   ) +
-  coord_pyramid(age_axis = "centre")
+  coord_pyramid(age_axis = "center")
 ```
 
 The legend now describes the subgroups, so nothing says which side is which. The
@@ -203,10 +204,10 @@ positions from the data. Put the left side's label first.
 
 **Any other geom.** Points, columns, text or error bars land on the correct side with
 `position = "pyramid"`; use `position_pyramid(stack = FALSE)` for overlays that should
-not stack. The side comes from `side`, else `fill`, else `colour`.
+not stack. The side comes from `side`, else `fill`, else `color`.
 
 ```r
-geom_point(data = earlier, aes(colour = sex), position = "pyramid")
+geom_point(data = earlier, aes(color = sex), position = "pyramid")
 ```
 
 **Facets** work as usual (`facet_wrap(vars(country))`, `facet_grid(year ~ country)`),

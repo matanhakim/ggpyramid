@@ -47,9 +47,9 @@ library(ggpyramid)
 france <- subset(europe_pop, country == "France" & year == 2024)
 
 ggplot(france, aes(x = population, y = age, fill = sex)) +
-  geom_pyramid(width = 1, colour = "white") +
+  geom_pyramid(width = 1, color = "white") +
   scale_x_continuous(labels = scales::label_comma()) +
-  coord_pyramid(age_axis = "centre") +
+  coord_pyramid(age_axis = "center") +
   labs(x = NULL, y = NULL, fill = NULL) +
   theme_pyramid()
 ```
@@ -94,7 +94,7 @@ ggplot(ireland, aes(x = population, y = age, fill = sex)) +
     labels = scales::label_percent(),
     expand = expansion(mult = 0.15)
   ) +
-  coord_pyramid(age_axis = "centre") +
+  coord_pyramid(age_axis = "center") +
   labs(x = "Share of each sex", y = NULL, fill = NULL) +
   theme_pyramid()
 ```

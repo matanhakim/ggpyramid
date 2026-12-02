@@ -91,7 +91,7 @@ test_that("coord_pyramid() places the age axis", {
 
   expect_doppelganger(
     "age axis in the centre",
-    p + coord_pyramid(age_axis = "centre")
+    p + coord_pyramid(age_axis = "center")
   )
   expect_doppelganger(
     "age axis on both sides",
@@ -103,8 +103,9 @@ test_that("coord_pyramid() places the age axis", {
   )
 })
 
-test_that("`age_axis = \"centre\"` opens a gap by default", {
-  expect_equal(coord_pyramid(age_axis = "center")$age_axis, "centre")
+test_that("`age_axis = \"center\"` opens a gap by default", {
+  expect_equal(coord_pyramid(age_axis = "center")$age_axis, "center")
+  expect_equal(coord_pyramid(age_axis = "centre")$age_axis, "center")
   expect_equal(coord_pyramid(age_axis = "centre")$gap, 0.12)
   expect_equal(coord_pyramid()$gap, 0)
 })
@@ -147,7 +148,7 @@ test_that("a transformed value axis is refused", {
 test_that("centre age labels allow an empty panel", {
   p <- ggplot2::ggplot(pyramid_data()[0, ], ggplot2::aes(n, age, fill = sex)) +
     geom_pyramid() +
-    coord_pyramid(age_axis = "centre")
+    coord_pyramid(age_axis = "center")
   grDevices::pdf(NULL)
   on.exit(grDevices::dev.off())
   expect_no_error(ggplot2::ggplotGrob(p))

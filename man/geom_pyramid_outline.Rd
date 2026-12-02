@@ -50,7 +50,7 @@ per side follows the total. The outline follows the side set by
 \code{coord_pyramid(left = ...)}.}
 
 \item{...}{Other arguments passed on to \code{\link[ggplot2:layer]{ggplot2::layer()}}, such as fixed
-aesthetics like \code{colour = "black"} or \code{linewidth = 0.8}.}
+aesthetics like \code{color = "black"} or \code{linewidth = 0.8}.}
 
 \item{denominator}{\code{NULL} (the default) shows counts. \code{"total"} shows each
 bar as a proportion of all rows in the panel, and \code{"side"} as a
@@ -94,7 +94,7 @@ It aggregates the data in the same way as \code{\link[=geom_pyramid]{geom_pyrami
 individual records and aggregated data alike.
 }
 \details{
-Each side gets one line, and so does each subgroup that \code{fill}, \code{colour},
+Each side gets one line, and so does each subgroup that \code{fill}, \code{color},
 \code{linetype}, \code{linewidth} or \code{alpha} sets apart. The line starts at zero below
 the youngest age group, follows the value of each group across its whole
 band, and returns to zero above the oldest. It drops to zero across an age
@@ -103,8 +103,8 @@ group with no data.
 \section{Aesthetics}{
 
 The age and value axes are as in \code{\link[=geom_pyramid]{geom_pyramid()}}, and the side of each line
-comes from \code{side}, \code{fill} or \code{colour}, as described in
-\code{\link[=position_pyramid]{position_pyramid()}}. The line is styled by \code{colour}, \code{linewidth},
+comes from \code{side}, \code{fill} or \code{color}, as described in
+\code{\link[=position_pyramid]{position_pyramid()}}. The line is styled by \code{color}, \code{linewidth},
 \code{linetype} and \code{alpha}.
 }
 
@@ -117,7 +117,7 @@ france <- subset(europe_pop, country == "France")
 ggplot(france, aes(x = population, y = age, fill = sex)) +
   geom_pyramid(data = subset(france, year == 2024)) +
   geom_pyramid_outline(data = subset(france, year == 2004)) +
-  coord_pyramid(age_axis = "centre")
+  coord_pyramid(age_axis = "center")
 }
 \seealso{
 \code{\link[=geom_pyramid]{geom_pyramid()}} for the bars.

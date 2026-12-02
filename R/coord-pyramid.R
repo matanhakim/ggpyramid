@@ -4,11 +4,11 @@
 #' drawn with [position_pyramid()]. It labels the value axis without the minus
 #' sign on the left side, extends the value axis equally far on both sides of
 #' zero, and places the age axis on the left, on the right, on both sides or in
-#' the centre of the pyramid, optionally in a gap between the two sides.
+#' the center of the pyramid, optionally in a gap between the two sides.
 #'
 #' @param age_axis Where to draw the age axis: `"left"`, `"right"`, `"both"`,
-#'   `"centre"` (between the two sides, see Age axis below) or `"none"`.
-#'   `"center"` is accepted as well.
+#'   `"center"` (between the two sides, see Age axis below) or `"none"`.
+#'   `"centre"` is accepted as well.
 #' @param left The value of the side variable drawn on the left, such as
 #'   `"Female"`, for every layer drawn with [position_pyramid()]. A layer can
 #'   override it with `position_pyramid(left = ...)`. Defaults to the first
@@ -17,7 +17,7 @@
 #'   example, `scale_fill_discrete(breaks = c("Female", "Male"))`.
 #' @param gap The width of an empty strip between the two sides, as a
 #'   proportion of the panel width. Defaults to `0.12` when `age_axis` is
-#'   `"centre"`, which leaves room for the age labels, and to `0` otherwise.
+#'   `"center"`, which leaves room for the age labels, and to `0` otherwise.
 #' @param symmetric If `TRUE`, the value axis extends equally far on both sides
 #'   of zero, so the two sides share one scale. Ignored when `xlim` is set.
 #' @inheritParams ggplot2::coord_cartesian
@@ -35,7 +35,7 @@
 #' @section Age axis:
 #' `"left"` and `"right"` move the age scale to that side together with its
 #' title, and `"both"` duplicates it on the right, as
-#' `scale_y_discrete(sec.axis = dup_axis())` would. `"centre"` draws the age
+#' `scale_y_discrete(sec.axis = dup_axis())` would. `"center"` draws the age
 #' labels inside the panel, above the layers and in the middle of the gap,
 #' styled by the `axis.text.y.left` theme element. If the labels are wider
 #' than the gap, increase `gap`.
@@ -60,12 +60,12 @@
 #' p + coord_pyramid(left = "Female")
 #'
 #' # Age labels in a gap between the two sides
-#' p + coord_pyramid(age_axis = "centre")
+#' p + coord_pyramid(age_axis = "center")
 #'
 #' # Age labels on both sides, with a narrow gap
 #' p + coord_pyramid(age_axis = "both", gap = 0.08)
 coord_pyramid <- function(
-  age_axis = c("left", "right", "both", "centre", "none"),
+  age_axis = c("left", "right", "both", "center", "none"),
   left = NULL,
   gap = NULL,
   symmetric = TRUE,
@@ -74,12 +74,12 @@ coord_pyramid <- function(
   expand = TRUE,
   clip = "on"
 ) {
-  if (identical(age_axis, "center")) {
-    age_axis <- "centre"
+  if (identical(age_axis, "centre")) {
+    age_axis <- "center"
   }
   age_axis <- rlang::arg_match(age_axis)
   check_left(left)
-  gap <- gap %||% if (age_axis == "centre") 0.12 else 0
+  gap <- gap %||% if (age_axis == "center") 0.12 else 0
   if (
     !is.numeric(gap) || length(gap) != 1 || is.na(gap) || gap < 0 || gap >= 1
   ) {
@@ -184,7 +184,7 @@ CoordPyramid <- ggproto(
       panel_params,
       theme
     )
-    if (self$age_axis %in% c("centre", "none")) {
+    if (self$age_axis %in% c("center", "none")) {
       axes$left <- ggplot2::zeroGrob()
     }
     axes
@@ -195,18 +195,18 @@ CoordPyramid <- ggproto(
       panel_params,
       theme
     )
-    if (self$age_axis != "centre") {
+    if (self$age_axis != "center") {
       return(border)
     }
     age <- panel_params$y
     if (length(age$get_breaks()) == 0) {
       return(border)
     }
-    centre <- panel_params$x$rescale(0) * (1 - self$gap) + self$gap / 2
+    center <- panel_params$x$rescale(0) * (1 - self$gap) + self$gap / 2
     labels <- ggplot2::element_grob(
       ggplot2::calc_element("axis.text.y.left", theme),
       label = age$get_labels(),
-      x = grid::unit(centre, "npc"),
+      x = grid::unit(center, "npc"),
       y = grid::unit(age$break_positions(), "npc"),
       hjust = 0.5,
       margin_x = FALSE,
@@ -216,7 +216,7 @@ CoordPyramid <- ggproto(
   }
 )
 
-# The view scale of the value axis, labelled with absolute values. With a gap,
+# The view scale of the value axis, labeled with absolute values. With a gap,
 # a break at zero is doubled into a negative and a positive zero, one for each
 # inner edge.
 pyramid_view_scale <- function(view, split_zero) {
@@ -301,7 +301,7 @@ open_gap <- function(data, left, panel_params, gap) {
   data
 }
 
-# Absolute values for labelling. Breaks computed around zero can differ in the
+# Absolute values for labeling. Breaks computed around zero can differ in the
 # last bits between the two sides, enough for a label function that picks its
 # own precision to round 0.025 up on one side and down on the other.
 magnitude <- function(x) {

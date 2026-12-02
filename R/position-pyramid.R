@@ -11,7 +11,7 @@
 #'   the side variable is a factor, and the first value in sorted order
 #'   otherwise.
 #' @param stack If `TRUE`, rows that share an age group and a side are stacked
-#'   away from the centre, as in [ggplot2::position_stack()]. If `FALSE`, they
+#'   away from the center, as in [ggplot2::position_stack()]. If `FALSE`, they
 #'   overlap, which suits a comparison layer drawn over the bars. Ranges that
 #'   do not start at zero, such as error bars, are never stacked.
 #' @param vjust,reverse Passed on to the stacking. See
@@ -20,7 +20,7 @@
 #' @section Aesthetics:
 #' `position_pyramid()` understands the `side` aesthetic, which assigns each
 #' row to one of the two sides. When `side` is not mapped, the side comes from
-#' `fill`, and failing that from `colour`. Map `side` explicitly when `fill`
+#' `fill`, and failing that from `color`. Map `side` explicitly when `fill`
 #' shows subgroups, for example `aes(fill = region, side = sex)`. Rows with a
 #' missing side are drawn on the right.
 #'
@@ -176,7 +176,7 @@ PositionPyramid <- ggproto(
       data[[lo]] <- bounds[[1]]
       data[[hi]] <- bounds[[2]]
       # position_stack() measures `vjust` from the end nearer zero on the
-      # negative side; measure it from the centre on both sides instead.
+      # negative side; measure it from the center on both sides instead.
       if (!is.null(params$var)) {
         v <- params$vjust
         far <- v * bounds[[1]] + (1 - v) * bounds[[2]]
@@ -189,7 +189,7 @@ PositionPyramid <- ggproto(
     }
 
     # A zero on the left side becomes a negative zero, so that coord_pyramid()
-    # can put it on the left edge of a centre gap. It is computed, because the
+    # can put it on the left edge of a center gap. It is computed, because the
     # byte compiler turns a literal -0 into 0.
     signed_zero <- function(x) {
       zero <- on_left & !is.na(x) & x == 0

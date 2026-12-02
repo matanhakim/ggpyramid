@@ -62,7 +62,7 @@ layer. The default, \code{"pyramid"}, is \code{\link[=stat_pyramid]{stat_pyramid
 the left for every layer, use \code{coord_pyramid(left = "Female")}.}
 
 \item{...}{Other arguments passed on to \code{\link[ggplot2:layer]{ggplot2::layer()}}, such as the bar
-\code{width} or fixed aesthetics like \code{colour = "white"}.}
+\code{width} or fixed aesthetics like \code{color = "white"}.}
 
 \item{denominator}{\code{NULL} (the default) shows counts. \code{"total"} shows each
 bar as a proportion of all rows in the panel, and \code{"side"} as a

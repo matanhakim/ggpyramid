@@ -82,20 +82,20 @@ ggplot(people, aes(y = age_group, fill = sex)) +
 ## Placing the age axis
 
 `coord_pyramid()` places the age axis on the `"left"` (the default), on the
-`"right"`, on `"both"` sides, or in the `"centre"`, where the labels sit in a
+`"right"`, on `"both"` sides, or in the `"center"`, where the labels sit in a
 gap between the two halves. `theme_pyramid()` removes the grid lines that run
 along the bars and moves the legend to the top.
 
-```{r centre}
+```{r center}
 p <- ggplot(france, aes(x = population, y = age, fill = sex)) +
-  geom_pyramid(width = 1, colour = "white") +
+  geom_pyramid(width = 1, color = "white") +
   scale_x_continuous(
     labels = scales::label_number(scale = 1e-6, suffix = "M")
   ) +
   labs(x = NULL, y = NULL, fill = NULL) +
   theme_pyramid()
 
-p + coord_pyramid(age_axis = "centre")
+p + coord_pyramid(age_axis = "center")
 ```
 
 The width of the gap is a proportion of the panel, `0.12` by default. Widen it
@@ -144,7 +144,7 @@ ggplot(ireland, aes(x = population, y = age, fill = sex)) +
     labels = scales::label_percent(),
     expand = expansion(mult = 0.15)
   ) +
-  coord_pyramid(age_axis = "centre") +
+  coord_pyramid(age_axis = "center") +
   labs(x = "Share of each sex", y = NULL, fill = NULL) +
   theme_pyramid()
 ```
@@ -164,7 +164,7 @@ ggplot(italy, aes(x = population, y = age, fill = sex)) +
   scale_x_continuous(
     labels = scales::label_number(scale = 1e-6, suffix = "M")
   ) +
-  coord_pyramid(age_axis = "centre") +
+  coord_pyramid(age_axis = "center") +
   labs(
     x = NULL,
     y = NULL,
@@ -188,7 +188,7 @@ ggplot(recent, aes(x = population, y = age, fill = country, side = sex)) +
   scale_x_continuous(
     labels = scales::label_number(scale = 1e-6, suffix = "M")
   ) +
-  coord_pyramid(age_axis = "centre") +
+  coord_pyramid(age_axis = "center") +
   labs(x = NULL, y = NULL, fill = NULL) +
   theme_pyramid()
 ```
@@ -211,7 +211,7 @@ ggplot(france, aes(x = age, y = population, fill = sex)) +
 ## How the sides are drawn
 
 `position_pyramid()` makes the values on the left side negative inside the
-plot, and stacks subgroups on each side away from the centre. Your data stays
+plot, and stacks subgroups on each side away from the center. Your data stays
 as it is. The signs matter when you set limits or draw reference lines on the
 left side, which take negative values:
 
@@ -223,4 +223,4 @@ coord_pyramid(xlim = c(-3e6, 3e6))
 Because the mirroring is done by the position, any layer can join a pyramid
 with `position = "pyramid"`, and the plot stays correct with another
 coordinate system. Only the presentation that `coord_pyramid()` adds, such as
-the absolute labels and the centre gap, depends on the coordinate system.
+the absolute labels and the center gap, depends on the coordinate system.

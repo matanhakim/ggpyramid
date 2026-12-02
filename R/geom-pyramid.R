@@ -16,7 +16,7 @@
 #'   `position = position_pyramid(reverse = TRUE)`. To choose the side drawn on
 #'   the left for every layer, use `coord_pyramid(left = "Female")`.
 #' @param ... Other arguments passed on to [ggplot2::layer()], such as the bar
-#'   `width` or fixed aesthetics like `colour = "white"`.
+#'   `width` or fixed aesthetics like `color = "white"`.
 #'
 #' @section Aesthetics:
 #' Age goes on `y`, or on `x` for a vertical pyramid. The value axis is

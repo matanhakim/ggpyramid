@@ -5,7 +5,7 @@
 \title{Cartesian coordinates for a population pyramid}
 \usage{
 coord_pyramid(
-  age_axis = c("left", "right", "both", "centre", "none"),
+  age_axis = c("left", "right", "both", "center", "none"),
   left = NULL,
   gap = NULL,
   symmetric = TRUE,
@@ -17,8 +17,8 @@ coord_pyramid(
 }
 \arguments{
 \item{age_axis}{Where to draw the age axis: \code{"left"}, \code{"right"}, \code{"both"},
-\code{"centre"} (between the two sides, see Age axis below) or \code{"none"}.
-\code{"center"} is accepted as well.}
+\code{"center"} (between the two sides, see Age axis below) or \code{"none"}.
+\code{"centre"} is accepted as well.}
 
 \item{left}{The value of the side variable drawn on the left, such as
 \code{"Female"}, for every layer drawn with \code{\link[=position_pyramid]{position_pyramid()}}. A layer can
@@ -29,7 +29,7 @@ example, \code{scale_fill_discrete(breaks = c("Female", "Male"))}.}
 
 \item{gap}{The width of an empty strip between the two sides, as a
 proportion of the panel width. Defaults to \code{0.12} when \code{age_axis} is
-\code{"centre"}, which leaves room for the age labels, and to \code{0} otherwise.}
+\code{"center"}, which leaves room for the age labels, and to \code{0} otherwise.}
 
 \item{symmetric}{If \code{TRUE}, the value axis extends equally far on both sides
 of zero, so the two sides share one scale. Ignored when \code{xlim} is set.}
@@ -61,7 +61,7 @@ A ggproto object of class \code{CoordPyramid}.
 drawn with \code{\link[=position_pyramid]{position_pyramid()}}. It labels the value axis without the minus
 sign on the left side, extends the value axis equally far on both sides of
 zero, and places the age axis on the left, on the right, on both sides or in
-the centre of the pyramid, optionally in a gap between the two sides.
+the center of the pyramid, optionally in a gap between the two sides.
 }
 \section{Value axis}{
 
@@ -79,7 +79,7 @@ its signs.
 
 \code{"left"} and \code{"right"} move the age scale to that side together with its
 title, and \code{"both"} duplicates it on the right, as
-\code{scale_y_discrete(sec.axis = dup_axis())} would. \code{"centre"} draws the age
+\code{scale_y_discrete(sec.axis = dup_axis())} would. \code{"center"} draws the age
 labels inside the panel, above the layers and in the middle of the gap,
 styled by the \code{axis.text.y.left} theme element. If the labels are wider
 than the gap, increase \code{gap}.
@@ -102,7 +102,7 @@ p + coord_pyramid()
 p + coord_pyramid(left = "Female")
 
 # Age labels in a gap between the two sides
-p + coord_pyramid(age_axis = "centre")
+p + coord_pyramid(age_axis = "center")
 
 # Age labels on both sides, with a narrow gap
 p + coord_pyramid(age_axis = "both", gap = 0.08)

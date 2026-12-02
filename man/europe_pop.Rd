@@ -20,7 +20,7 @@ Eurostat, "Population on 1 January by age group and sex"
 (\code{demo_pjangroup}),
 \url{https://ec.europa.eu/eurostat/databrowser/view/demo_pjangroup},
 retrieved 25 October 2026 and reused under the Creative Commons
-Attribution 4.0 licence. Some 2024 figures are provisional.
+Attribution 4.0 license. Some 2024 figures are provisional.
 }
 \usage{
 europe_pop

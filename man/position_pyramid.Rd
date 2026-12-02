@@ -14,7 +14,7 @@ the side variable is a factor, and the first value in sorted order
 otherwise.}
 
 \item{stack}{If \code{TRUE}, rows that share an age group and a side are stacked
-away from the centre, as in \code{\link[ggplot2:position_stack]{ggplot2::position_stack()}}. If \code{FALSE}, they
+away from the center, as in \code{\link[ggplot2:position_stack]{ggplot2::position_stack()}}. If \code{FALSE}, they
 overlap, which suits a comparison layer drawn over the bars. Ranges that
 do not start at zero, such as error bars, are never stacked.}
 
@@ -34,7 +34,7 @@ points and lines all land on the same side.
 
 \code{position_pyramid()} understands the \code{side} aesthetic, which assigns each
 row to one of the two sides. When \code{side} is not mapped, the side comes from
-\code{fill}, and failing that from \code{colour}. Map \code{side} explicitly when \code{fill}
+\code{fill}, and failing that from \code{color}. Map \code{side} explicitly when \code{fill}
 shows subgroups, for example \code{aes(fill = region, side = sex)}. Rows with a
 missing side are drawn on the right.
 }
