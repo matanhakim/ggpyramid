@@ -106,6 +106,21 @@ ggplot(ireland, aes(x = population, y = age, fill = sex)) +
 `vignette("ggpyramid")` covers the rest: placing the age axis, subgroups
 within each side, vertical pyramids, and how the two sides are drawn.
 
+## Using ggpyramid with AI coding agents
+
+The repository includes an [agent
+skill](https://github.com/matanhakim/ggpyramid/tree/main/skills/ggpyramid)
+that teaches coding agents such as Claude Code, Codex, Cursor and Posit
+Assistant how to draw pyramids with ggpyramid: how the package divides the
+work, how to order age groups and count individual records, and which mistakes
+to avoid. Install it with the [skills CLI](https://github.com/vercel-labs/skills):
+
+``` bash
+npx skills add matanhakim/ggpyramid
+```
+
+or copy the `skills/ggpyramid` folder into your agent's skills directory.
+
 ## Related work
 
 [apyramid](https://cran.r-project.org/package=apyramid) builds a complete
