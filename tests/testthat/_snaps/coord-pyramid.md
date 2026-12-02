@@ -4,7 +4,7 @@
       coord_pyramid(age_axis = "top")
     Condition
       Error in `coord_pyramid()`:
-      ! `age_axis` must be one of "left", "right", "both", "centre", or "none", not "top".
+      ! `age_axis` must be one of "left", "right", "both", "center", or "none", not "top".
 
 ---
 
