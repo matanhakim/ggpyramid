@@ -2,6 +2,8 @@
 
 ## ggpyramid 0.1.0
 
+CRAN release: 2026-11-10
+
 - Initial CRAN submission.
 - [`coord_pyramid()`](https://matanhakim.github.io/ggpyramid/reference/coord_pyramid.md)
   is a coordinate system for horizontal pyramids. It labels the value
